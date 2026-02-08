@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to bottom,#5a2d0c,#c47a2c);
+    height:100vh;
+    overflow:hidden;
+    color:#fff;
+}
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    transition:transform .6s ease,opacity .6s ease;
+}
+.hidden{
+    transform:translateX(100%);
+    opacity:0;
+}
+h1{font-size:32px;margin-bottom:10px;}
+p{font-size:18px;max-width:520px;line-height:1.7;}
+
+button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+}
+.yes{background:#fff;color:#5a2d0c;}
+
+/* 🍫 Falling chocolates */
+.choco{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const herName = "Vaish";
+
+/* Chocolate Day Message */
+const chocolateMsg = `
+They say chocolates are sweet…
+but honestly, even chocolates fail in front of you.
+
+Your flaws, your mood swings,
+even the way you get angry —
+everything makes you more YOU.
+
+And when you scold me…
+god, you look so cute that
+I forget why you were angry in the first place.
+
+You’re not perfect —
+and that’s exactly what makes you perfect for me.
+
+Happy Chocolate Day, Vaish 🍫❤️
+`;
+</script>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+    <h1>Hey <span id="n1"></span> 🍫</h1>
+    <p>Tap karo… aaj kuch meetha hai 😌</p>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen hidden" id="s2">
+    <p>
+        Chocolates jaise hote hain —<br>
+        thode sweet, thode messy,<br>
+        aur bina wajah addictive ✨
+    </p>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen hidden" id="s3">
+    <p id="chocoText"></p>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen hidden" id="s4">
+    <h1>For you 🍫💖</h1>
+    <p>
+        Agar ek chocolate ho tum,<br>
+        toh main usse kabhi share na karun 😌
+    </p>
+    <button class="yes" onclick="end()">Always Yours ❤️</button>
+</div>
+
+<script>
+document.getElementById("n1").innerText = herName;
+document.getElementById("chocoText").innerText = chocolateMsg;
+
+/* Tap navigation */
+let current = 1;
+document.body.addEventListener("click",()=>{
+    if(current < 4){
+        document.getElementById("s"+current).classList.add("hidden");
+        current++;
+        document.getElementById("s"+current).classList.remove("hidden");
+    }
+});
+
+/* End screen */
+function end(){
+    document.body.innerHTML =
+    "<h1 style='text-align:center;margin-top:40vh;'>Happy Chocolate Day 🍫❤️<br>You are special.</h1>";
+}
+
+/* Falling chocolates */
+setInterval(()=>{
+    const c=document.createElement("div");
+    c.className="choco";
+    c.innerText="🍫";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+},350);
+</script>
+
+</body>
+</html>
